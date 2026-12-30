@@ -2,6 +2,9 @@
 
 > [简体中文](README_ZH.md) · [日本語](README_JA.md) · [Quickstart](#quickstart) · [Python](#python) · [Jupyter](#jupyter-notebook) · [Performance](#performance) · [Settings](#settings) · [Limits](#limits) · [Recompute results](#recompute-results) · [Attribution](#algorithm-attribution) · [Citation](#citation) · [License](#license)
 
+> **Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme**<br>
+> Huanyu Zhang · 2026 · Submitted to arXiv · [Citation](#citation)
+
 **Double-precision (FP64) matrix multiplication and linear solvers that run on Intel AMX.**
 
 This library provides `DGEMM`, `ZGEMM`, `DSYRK`, LU and Cholesky solvers for **Linux on x86-64** with Intel AMX. Use `LD_PRELOAD` with an existing BLAS application, call the Python bindings, or link the C library directly.

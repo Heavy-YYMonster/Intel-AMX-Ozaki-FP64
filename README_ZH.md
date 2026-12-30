@@ -2,6 +2,9 @@
 
 > [English](README.md) · [日本語](README_JA.md) · [快速上手](#快速上手) · [Python](#python) · [Jupyter](#jupyter-notebook) · [性能实测](#性能实测) · [设置](#设置) · [使用限制](#使用限制) · [复算结果](#复算结果) · [算法出处](#算法出处) · [引用](#引用) · [许可证](#许可证)
 
+> **Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme**<br>
+> Huanyu Zhang · 2026 · 已提交至 arXiv · [引用](#引用)
+
 **用 Intel AMX 加速双精度（FP64）矩阵乘法和线性求解。**
 
 本库面向 **x86-64 Linux** 上支持 Intel AMX 的至强处理器，提供 `DGEMM`、`ZGEMM`、`DSYRK`、LU 和 Cholesky 求解器。可以通过 `LD_PRELOAD` 加速已有程序，也可以从 Python 或 C 直接调用。

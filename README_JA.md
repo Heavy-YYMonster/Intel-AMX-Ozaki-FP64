@@ -2,6 +2,9 @@
 
 > [English](README.md) · [简体中文](README_ZH.md) · [クイックスタート](#クイックスタート) · [Python](#python) · [Jupyter](#jupyter-notebook) · [性能測定](#性能測定) · [設定](#設定) · [適用範囲と制限](#適用範囲と制限) · [測定結果の再集計](#測定結果の再集計) · [アルゴリズムの出典](#アルゴリズムの出典) · [引用](#引用) · [ライセンス](#ライセンス)
 
+> **Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme**<br>
+> Huanyu Zhang · 2026 · arXiv に投稿済み · [引用](#引用)
+
 この README の日本語訳は、主に GPT 6.3 Astra によるものです。
 
 **Intel AMX を使って、倍精度（FP64）の行列積と連立一次方程式の求解を高速化するライブラリです。**
