@@ -1,0 +1,13 @@
+# Selected measurements for arXiv v1
+WINDOW label=r1_sq_24576_s16_byte
+ROW tf=12.3292035479
+WINDOW label=r2_sq_24576_s16_byte
+ROW tf=12.2420900646
+WINDOW label=r3_sq_24576_s16_byte
+ROW tf=12.2894453340
+WINDOW label=r1_z24k_2m18_byte
+ROW tf=21.8304460569
+WINDOW label=r2_z24k_2m18_byte
+ROW tf=21.8422949969
+WINDOW label=r3_z24k_2m18_byte
+ROW tf=21.8382723789

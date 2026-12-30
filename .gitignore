@@ -1,0 +1,16 @@
+build/
+dist/
+*.o
+*.d
+*.so
+*.dylib
+.DS_Store
+__pycache__/
+.venv-ozaki/
+.ipynb_checkpoints/
+*.egg-info/
+*.pyc
+!results/.gitkeep
+*.pdf
+
+dist-private/

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ozaki-amx"
+version = "1.0.0"
+license = {file = "LICENSE"}
+description = "Intel Xeon AMX Ozaki-II FP64 DGEMM, ZGEMM (2M/4M), DSYRK, and Three-Stage Adaptive Precision LU/Cholesky Solvers"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+numpy = ["numpy>=1.21"]
+scipy = ["numpy>=1.21", "scipy>=1.9"]
+all = ["numpy>=1.21", "scipy>=1.9"]
+
+[tool.setuptools.packages.find]
+where = ["python"]
+include = ["ozaki_amx*"]

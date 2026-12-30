@@ -1,0 +1,145 @@
+# Selected measurements for arXiv v1
+WINDOW label=r1p1_A
+INPUT s=16
+ROW wall_ns=12240934584 calls=18
+WINDOW label=r1p2_B
+INPUT s=16
+ROW wall_ns=12321996704 calls=16
+WINDOW label=r1p3_C
+INPUT s=16
+ROW wall_ns=12767644586 calls=15
+WINDOW label=r1p4_D
+INPUT s=16
+ROW wall_ns=12230090727 calls=14
+WINDOW label=r1p5_D
+INPUT s=16
+ROW wall_ns=12146462194 calls=14
+WINDOW label=r1p6_C
+INPUT s=16
+ROW wall_ns=12686764422 calls=15
+WINDOW label=r1p7_B
+INPUT s=16
+ROW wall_ns=12549795317 calls=16
+WINDOW label=r1p8_A
+INPUT s=16
+ROW wall_ns=12416656060 calls=18
+WINDOW label=r2p1_D
+INPUT s=16
+ROW wall_ns=12119571263 calls=14
+WINDOW label=r2p2_C
+INPUT s=16
+ROW wall_ns=12773543432 calls=15
+WINDOW label=r2p3_B
+INPUT s=16
+ROW wall_ns=12068401394 calls=16
+WINDOW label=r2p4_A
+INPUT s=16
+ROW wall_ns=12308511289 calls=18
+WINDOW label=r2p5_A
+INPUT s=16
+ROW wall_ns=12164101007 calls=18
+WINDOW label=r2p6_B
+INPUT s=16
+ROW wall_ns=12708153021 calls=17
+WINDOW label=r2p7_C
+INPUT s=16
+ROW wall_ns=12593520862 calls=15
+WINDOW label=r2p8_D
+INPUT s=16
+ROW wall_ns=12196795575 calls=14
+WINDOW label=r3p1_A
+INPUT s=16
+ROW wall_ns=12139551598 calls=18
+WINDOW label=r3p2_B
+INPUT s=16
+ROW wall_ns=12741473794 calls=17
+WINDOW label=r3p3_C
+INPUT s=16
+ROW wall_ns=12664789790 calls=15
+WINDOW label=r3p4_D
+INPUT s=16
+ROW wall_ns=12148665283 calls=14
+WINDOW label=r3p5_D
+INPUT s=16
+ROW wall_ns=12158007493 calls=14
+WINDOW label=r3p6_C
+INPUT s=16
+ROW wall_ns=12660455804 calls=15
+WINDOW label=r3p7_B
+INPUT s=16
+ROW wall_ns=12002613157 calls=16
+WINDOW label=r3p8_A
+INPUT s=16
+ROW wall_ns=12144317812 calls=18
+WINDOW label=r1p1_A
+INPUT s=18
+ROW wall_ns=12304015600 calls=8
+WINDOW label=r1p2_B
+INPUT s=18
+ROW wall_ns=13500718418 calls=8
+WINDOW label=r1p3_C
+INPUT s=18
+ROW wall_ns=12985662373 calls=7
+WINDOW label=r1p4_D
+INPUT s=18
+ROW wall_ns=13114969348 calls=7
+WINDOW label=r1p5_D
+INPUT s=18
+ROW wall_ns=13126170687 calls=7
+WINDOW label=r1p6_C
+INPUT s=18
+ROW wall_ns=12979564345 calls=7
+WINDOW label=r1p7_B
+INPUT s=18
+ROW wall_ns=13524475990 calls=8
+WINDOW label=r1p8_A
+INPUT s=18
+ROW wall_ns=12309819645 calls=8
+WINDOW label=r2p1_D
+INPUT s=18
+ROW wall_ns=13118349482 calls=7
+WINDOW label=r2p2_C
+INPUT s=18
+ROW wall_ns=12975568267 calls=7
+WINDOW label=r2p3_B
+INPUT s=18
+ROW wall_ns=13507768097 calls=8
+WINDOW label=r2p4_A
+INPUT s=18
+ROW wall_ns=12299754458 calls=8
+WINDOW label=r2p5_A
+INPUT s=18
+ROW wall_ns=12304637779 calls=8
+WINDOW label=r2p6_B
+INPUT s=18
+ROW wall_ns=12266903220 calls=7
+WINDOW label=r2p7_C
+INPUT s=18
+ROW wall_ns=12988069347 calls=7
+WINDOW label=r2p8_D
+INPUT s=18
+ROW wall_ns=13106890815 calls=7
+WINDOW label=r3p1_A
+INPUT s=18
+ROW wall_ns=12358669975 calls=8
+WINDOW label=r3p2_B
+INPUT s=18
+ROW wall_ns=13536728943 calls=8
+WINDOW label=r3p3_C
+INPUT s=18
+ROW wall_ns=12989206116 calls=7
+WINDOW label=r3p4_D
+INPUT s=18
+ROW wall_ns=13120111663 calls=7
+WINDOW label=r3p5_D
+INPUT s=18
+ROW wall_ns=13111220426 calls=7
+WINDOW label=r3p6_C
+INPUT s=18
+ROW wall_ns=12985959690 calls=7
+WINDOW label=r3p7_B
+INPUT s=18
+ROW wall_ns=13614079938 calls=8
+WINDOW label=r3p8_A
+INPUT s=18
+ROW wall_ns=12384006962 calls=8

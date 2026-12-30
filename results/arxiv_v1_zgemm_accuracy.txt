@@ -1,0 +1,17 @@
+# Selected measurements for arXiv v1
+ZACC_INPUT phi=0.0 guard_bypassed=0
+ZACC_ROW method=oneMKL s=0 frob_rel_err=6.5020223136961073e-16 max_rel_ab=1.8681733697813105e-17
+ZACC_ROW method=2M s=17 frob_rel_err=4.7398465589226578e-17 max_rel_ab=1.939461014619561e-18
+ZACC_ROW method=2M s=18 frob_rel_err=4.7398465589226578e-17 max_rel_ab=1.939461014619561e-18
+ZACC_INPUT phi=0.5 guard_bypassed=0
+ZACC_ROW method=oneMKL s=0 frob_rel_err=6.476110124983218e-16 max_rel_ab=2.3534304277372034e-17
+ZACC_ROW method=2M s=17 frob_rel_err=5.3047058496652482e-17 max_rel_ab=2.4592101614137622e-18
+ZACC_ROW method=2M s=18 frob_rel_err=4.7142032974368623e-17 max_rel_ab=2.2548201882315909e-18
+ZACC_INPUT phi=2.0 guard_bypassed=1
+ZACC_ROW method=oneMKL s=0 frob_rel_err=7.9787637566541721e-16 max_rel_ab=2.2648757271576038e-15
+ZACC_ROW method=2M s=17 frob_rel_err=8.5675714195448455e-17 max_rel_ab=1.8457108398850185e-16
+ZACC_ROW method=2M s=18 frob_rel_err=4.8393811584071149e-17 max_rel_ab=6.8965652871817516e-17
+ZACC_INPUT phi=4.0 guard_bypassed=1
+ZACC_ROW method=oneMKL s=0 frob_rel_err=5.8515300217750617e-16 max_rel_ab=2.9735761415031658e-15
+ZACC_ROW method=2M s=17 frob_rel_err=6.8463122652162041e-16 max_rel_ab=1.4081158929391741e-12
+ZACC_ROW method=2M s=18 frob_rel_err=7.2318638318089246e-17 max_rel_ab=1.8450471683440868e-13

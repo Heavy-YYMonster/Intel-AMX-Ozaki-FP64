@@ -1,0 +1,88 @@
+--- schedule.inc
++++ schedule.inc
+@@ -913,0 +914,27 @@
++/* INT32 K-stack test. 64B c-stride is four 16x16 quadrants. */
++#include <x86intrin.h>
++static inline unsigned long long w22now(void){
++    _mm_lfence();unsigned long long v=__rdtsc();_mm_lfence();return v;
++}
++static __attribute__((noinline)) void w22after(const amx_pass_t *p,const amx_block_t *b,
++                                                uint8_t *rem,int total) {
++    const __m512i m=_mm512_set1_epi32(p->ctx->tbl->m[p->t]);
++    const __m512i mu=_mm512_set1_epi32(p->ctx->tbl->magic_i32[p->t]);
++    size_t pitch=(size_t)p->ctx->s*1024u;
++    for(int ms=0;ms<b->mt;ms++)for(int ns=0;ns<b->nt;ns++){
++        const __m512i *x=(const __m512i*)(p->c+((size_t)ms*b->nt+ns)*1024);
++        __m512i *q=(__m512i*)(rem+((size_t)ms*total+ns)*pitch);
++        #pragma GCC unroll 2
++        for(int j=0;j<32;j+=2) {
++            __m128i a=reduce_16_i32_to_u8(_mm512_load_si512(x+j),p->mod_slice,m,mu);
++            __m128i c=reduce_16_i32_to_u8(_mm512_load_si512(x+j+1),p->mod_slice,m,mu);
++            __m128i d=reduce_16_i32_to_u8(_mm512_load_si512(x+j+32),p->mod_slice,m,mu);
++            __m128i e=reduce_16_i32_to_u8(_mm512_load_si512(x+j+33),p->mod_slice,m,mu);
++            __m512i r=_mm512_inserti32x4(_mm512_castsi128_si512(a),d,1);
++            r=_mm512_inserti32x4(r,c,2);
++            r=_mm512_inserti32x4(r,e,3);
++            if(p->nt)_mm512_stream_si512(q+j/2,r);
++            else _mm512_store_si512(q+j/2,r);
++        }
++    }
++}
+@@ -952 +979 @@
+-    const bool bytes = !ctx->crt_pipe_mode && ctx->stream_b &&
++    const bool eligible = !ctx->crt_pipe_mode && ctx->stream_b &&
+@@ -956,0 +984,12 @@
++    int group=getenv("GROUPKC")?atoi(getenv("GROUPKC")):0;
++    int height=getenv("HEIGHT")?atoi(getenv("HEIGHT")):16;
++    int sync=getenv("KSYNC")?atoi(getenv("KSYNC")):0;
++    int end_fused=getenv("KEND")?atoi(getenv("KEND")):0;
++    int meter=tid==0 && group && getenv("KMETER");
++    if(group && (!eligible||!((mod_only && second && s==18) ||
++                    (!mod_only && !second && s==16))||nthreads!=32||kp!=16384||kc!=1024||
++       n_tiles_total!=512||m_tiles_total!=256||pm_cap!=1||group<1||group>16||16%group||
++       height<1||height>32||ctx->accum_rem||plan->i32_local_max_tiles<512))abort();
++    size_t static_ticket=tid;
++    unsigned long long modticks=0,dotticks=0,tickets=0;
++    const bool bytes=eligible && !group;
+@@ -961 +1000 @@
+-    int ml = ctx->m_l3_rows;
++    int ml = group ? ((512<<16)|height) : ctx->m_l3_rows;
+@@ -1011 +1050 @@
+-    const bool paired = second && bytes && no_t_bar && !kb_bar_mode && sb_n_outer &&
++    const bool paired = second && (bytes||group) && no_t_bar && !kb_bar_mode && sb_n_outer &&
+@@ -1012,0 +1052,2 @@
++    if(group && ((mod_only && !paired) || geom.P_m != 1 ||
++                 geom.num_n_sb != 1 || geom.m_sb_tiles != height)) abort();
+@@ -1017 +1058,2 @@
+-            size_t work = atomic_fetch_add_explicit(&plan->next_item, 1, memory_order_relaxed);
++            size_t work = sync ? static_ticket : atomic_fetch_add_explicit(&plan->next_item,1,memory_order_relaxed);
++            static_ticket+=nthreads;
+@@ -1036 +1078 @@
+-        const int64_t row_c_stride = (bytes || (!mod_only && !ctx->accum_rem && use_row_asm && !do_crt_pipe_t)) ? 64LL : 128LL;
++        const int64_t row_c_stride = (group || bytes || (!mod_only && !ctx->accum_rem && use_row_asm && !do_crt_pipe_t)) ? 64LL : 128LL;
+@@ -1067,0 +1110 @@
++                unsigned long long before=meter?w22now():0;
+@@ -1089,0 +1133,9 @@
++                    if(group && (kb_i+1)%group==0) {
++                        if(meter)dotticks+=w22now()-before;
++                        if(sync==2)ozaki_spin_bar_wait(&plan->sbar,&bar_sense);
++                        if(meter)before=w22now();
++                        reduce_local_i32_inplace_mod(tbl,t,mod_slice_arg,c_i32_local,my_total_tiles);
++                        if(meter)modticks+=w22now()-before;
++                        if(sync==2)ozaki_spin_bar_wait(&plan->sbar,&bar_sense);
++                        if(meter)before=w22now();
++                    }
+@@ -1120 +1172,9 @@
+-                if (bytes) residue_block(&pass, &block, lookahead, true, NULL, rem);
++                if(group && !end_fused){
++                    accumulate_block(&pass,&block,lookahead,0,1);
++                    if(meter)dotticks+=w22now()-before;
++                    if(sync==2)ozaki_spin_bar_wait(&plan->sbar,&bar_sense);
++                    if(meter)before=w22now();
++                    w22after(&pass,&block,rem,n_tiles_total);
++                    if(meter){modticks+=w22now()-before;tickets++;}
++                    if(sync==2)ozaki_spin_bar_wait(&plan->sbar,&bar_sense);
++                }else if (bytes) residue_block(&pass, &block, lookahead, true, NULL, rem);
+@@ -1188,0 +1249,2 @@
++    if(meter)fprintf(stderr,"DELAY cpu=%d g=%d height=%d sync=%d dot=%llu mod=%llu tickets=%llu\n",
++        sched_getcpu(),group,height,sync,dotticks,modticks,tickets);

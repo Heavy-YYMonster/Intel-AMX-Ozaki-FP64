@@ -1,0 +1,141 @@
+--- schedule.inc
++++ schedule.inc
+@@ -833,0 +834,115 @@
++/* test: batch of AMX-only tiles, then an AVX-only pass. */
++#include <x86intrin.h>
++static _Thread_local struct {
++    int group, meter, step;
++    unsigned long long ta,tv,batches,tiles;
++    int32_t *wide;
++} ws22;
++static inline __attribute__((always_inline)) __m512i w22_reduce(__m512i x,__m512i mu,__m512i bias,__m512i m) {
++    return _mm512_mulhi_epu16(_mm512_add_epi32(_mm512_mullo_epi32(x,mu),bias),m);
++}
++static inline __attribute__((always_inline)) void w22_reduce_one(
++    const int32_t *src,const uint8_t *old,uint8_t *out,int mod,int32_t mu,bool odd,bool merge,bool nt) {
++    __m512i m=_mm512_set1_epi32((int32_t)((uint32_t)mod<<16));
++    __m512i m8=_mm512_set1_epi8((char)mod);
++    __m512i w=_mm512_set1_epi32(mu), b=_mm512_srli_epi32(w,1);
++    __m512i k=_mm512_setr_epi32(0x0c080400,0x1c181410,0x2c282420,0x3c383430,
++        0x4c484440,0x5c585450,0x6c686460,0x7c787470,
++        0x0c080400,0x1c181410,0x2c282420,0x3c383430,
++        0x4c484440,0x5c585450,0x6c686460,0x7c787470);
++    if(odd) k=_mm512_add_epi8(k,_mm512_set1_epi8(2));
++    #pragma GCC unroll 2
++    for(int i=0;i<16;i++){
++        const __m512i *q=(const __m512i*)(src+32*i);
++        __m512i a=_mm512_load_si512(q), c=_mm512_load_si512(q+1);
++        __m512i d=_mm512_load_si512(q+32), e=_mm512_load_si512(q+33);
++        if(odd){
++            a=w22_reduce(a,w,b,m); c=w22_reduce(c,w,b,m);
++            d=w22_reduce(d,w,b,m); e=w22_reduce(e,w,b,m);
++        }
++        __asm__("vpermt2b %2,%1,%0" : "+v"(a) : "v"(k), "v"(d));
++        __asm__("vpermt2b %2,%1,%0" : "+v"(c) : "v"(k), "v"(e));
++        __m512i x=_mm512_shuffle_i64x2(a,c,0x44);
++        if(merge){
++            __m512i prev=_mm512_load_si512(old+i*64);
++            if(odd){
++                /* In this closed single-slab experiment, old is always canonical. */
++                __m512i sub=_mm512_sub_epi8(m8,prev);
++                __mmask64 br=_mm512_cmplt_epu8_mask(x,sub);
++                x=_mm512_sub_epi8(x,sub);
++                x=_mm512_mask_add_epi8(x,br,x,m8);
++            }else x=_mm512_add_epi8(x,prev);
++        }
++        if(nt)_mm512_stream_si512((__m512i*)(out+i*64),x);
++        else _mm512_store_si512(out+i*64,x);
++    }
++}
++static __attribute__((noinline)) void w22_reduce_tiles(
++    const int32_t *src,const uint8_t *old,uint8_t *out,int n,int outpitch,int mod,int32_t mu,int nt) {
++    #define LOOP22(odd,add,stream) do{for(int j=0;j<n;j++)w22_reduce_one(src+j*1024,(add)?old+j*1024:NULL,out+(size_t)j*outpitch,mod,mu,odd,add,stream);}while(0)
++    if(mod==256){
++        if(!old)LOOP22(0,0,0);
++        else if(nt)LOOP22(0,1,1);
++        else LOOP22(0,1,0);
++    }else{
++        if(!old)LOOP22(1,0,0);
++        else if(nt)LOOP22(1,1,1);
++        else LOOP22(1,1,0);
++    }
++    #undef LOOP22
++}
++static inline unsigned long long stamp22(void) {
++    _mm_lfence();
++    unsigned long long t=__rdtsc();
++    _mm_lfence();
++    return t;
++}
++static __attribute__((noinline)) void serial22(const amx_pass_t *p,const amx_block_t *b,
++    const amx_block_t *next,bool merge,const uint8_t *global_in,uint8_t *global_out){
++    int cols=b->nt,rows=b->mt,group=ws22.group;
++    if(cols!=16 || rows>96 || rows<=0 || p->ctx->Kp!=16384 || global_in || (global_out&&!merge))abort();
++    int delta=b->first_ms?-1:1;
++    int per=group<cols?group:cols, h=group<=cols?1:group/cols;
++    if(group==0||group>1536||cols%per||h*per!=group)abort();
++    int32_t *slot=p->c+1536*256;
++    if(group>128){
++        if(!ws22.wide){
++            ws22.wide=mmap(NULL,6u<<20,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
++            if(ws22.wide==MAP_FAILED)abort();
++        }
++        slot=ws22.wide;
++    }
++    int mod=p->ctx->tbl->m[p->t],mu=p->ctx->tbl->magic_i32[p->t];
++    int gpitch=p->ctx->s*1024;
++    for(int start=0;start<rows;start+=h){
++        int nr=rows-start<h?rows-start:h;
++        for(int j=0;j<cols;j+=per){
++            int x0=(start&1)?cols-per-j:j;
++            unsigned long long tt=ws22.meter?stamp22():0;
++            for(int z=0;z<nr;z++){
++                int i=start+z,ms=b->first_ms+delta*i,dir=(i&1)?-1:1;
++                int first=x0+(dir>0?0:per-1);
++                const amx_block_t *pf=i+1<rows?b:next;
++                const int8_t *pfptr=pf?block_a(p,pf,pf==b?ms+delta:pf->first_ms):NULL;
++                int stride=128,offset=j*b->kt;
++                int n=pf?pf->kt*2048/stride-offset:0;
++                if(n<=0)pfptr=NULL;
++                else pfptr+=(size_t)offset*stride;
++                amx_row_pf_args_t arg={block_a(p,b,ms),block_b(p,b,first),
++                    slot+((size_t)z*per+first-x0)*1024,b->kt,64,0,1,per,
++                    dir*b->kt*2048LL,dir*4096LL,NULL,pfptr,stride,n>per*b->kt?per*b->kt:n};
++                run_amx_row_pf(&arg);
++            }
++            unsigned long long mid=ws22.meter?stamp22():0;
++            for(int z=0;z<nr;z++){
++                int ms=b->first_ms+delta*(start+z);
++                uint8_t *loc=(uint8_t*)p->c+((size_t)ms*cols+x0)*1024;
++                uint8_t *out=global_out?global_out+((size_t)ms*(p->ctx->Np/32)+x0)*gpitch:loc;
++                w22_reduce_tiles(slot+(size_t)z*per*1024,merge?loc:NULL,out,per,
++                    global_out?gpitch:1024,mod,mu,global_out&&p->nt);
++            }
++            if(ws22.meter){ws22.ta+=mid-tt;ws22.tv+=stamp22()-mid;ws22.tiles+=nr*per;ws22.batches++;}
++        }
++    }
++}
++
+@@ -836,0 +952,4 @@
++    if (ws22.group) {
++        serial22(p,b,next,merge,global_in,global_out);
++        return;
++    }
+@@ -1010,0 +1130,5 @@
++    const char *serial=getenv("W22_SERIAL");
++    ws22.group=serial?atoi(serial):0;
++    ws22.meter=serial && tid==0 && getenv("W22_STIME");
++    ws22.ta=ws22.tv=ws22.batches=ws22.tiles=0;
++    if (ws22.group && (!bytes || plan->i32_local_max_tiles!=512u || ctx->Kp!=16384 || nthreads!=32)) abort();
+@@ -1188,0 +1313,3 @@
++    if(ws22.meter)
++        fprintf(stderr,"W22_SER cpu=%d group=%d tiles=%llu batches=%llu dot_tsc=%llu mod_tsc=%llu\n",
++                sched_getcpu(),ws22.group,ws22.tiles,ws22.batches,ws22.ta,ws22.tv);
+--- amx_hetero_kernels.S
++++ amx_hetero_kernels.S
+@@ -93,3 +92,0 @@
+-    cmpq    $128, %rbp
+-    jb      .L_rpfl4_adv_\@
+-    prefetcht1 64(%r12)
+@@ -99 +95,0 @@
+-    prefetcht1 192(%r12)
