@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the software version you used and the accompanying manuscript. For the algorithm, cite the original Ozaki-II paper."
+message: "Please cite the software version you used and the accompanying preprint. For the algorithm, cite the original Ozaki-II paper."
 type: software
 title: "Intel-AMX-Ozaki-FP64"
 authors:
@@ -9,13 +9,19 @@ repository-code: "https://github.com/Heavy-YYMonster/Intel-AMX-Ozaki-FP64"
 license: Apache-2.0
 version: "1.0.0"
 references:
-  - type: generic
+  - type: article
     title: "Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme"
     authors:
       - given-names: Huanyu
         family-names: Zhang
+    journal: "arXiv"
     year: 2026
-    notes: "Manuscript"
+    month: 12
+    doi: "10.48550/arXiv.2612.49098"
+    url: "https://arxiv.org/abs/2612.49098"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.49098"
   - type: article
     title: "Ozaki Scheme II: A GEMM-oriented emulation of floating-point matrix multiplication using an integer modular technique"
     authors:

@@ -2,8 +2,8 @@
 
 > [English](README.md) · [日本語](README_JA.md) · [快速上手](#快速上手) · [Python](#python) · [Jupyter](#jupyter-notebook) · [性能实测](#性能实测) · [设置](#设置) · [使用限制](#使用限制) · [复算结果](#复算结果) · [算法出处](#算法出处) · [引用](#引用) · [许可证](#许可证)
 
-> **Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme**<br>
-> Huanyu Zhang · 2026 · 已提交至 arXiv · [引用](#引用)
+> **[Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme](https://arxiv.org/abs/2612.49098)**<br>
+> Huanyu Zhang · [arXiv:2612.49098v1](https://arxiv.org/abs/2612.49098v1) [cs.DC] · 2026 年 12 月 30 日 · [PDF](https://arxiv.org/pdf/2612.49098) · [引用](#引用)
 
 **用 Intel AMX 加速双精度（FP64）矩阵乘法和线性求解。**
 
@@ -349,20 +349,26 @@ PYTHONPATH=python python3 python/ozaki_amx/tests/test_ozaki_python.py
 
 ## 引用
 
-使用本库时，请引用配套文稿并注明实际使用的软件版本。讨论算法时，也请引用上方的原始论文。
+使用本库时，请引用配套预印本并注明实际使用的软件版本。讨论算法时，也请引用上方的原始论文。
 
-- **文稿**　Huanyu Zhang. *Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme*. 2026.
+- **预印本**　Huanyu Zhang. *[Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme](https://arxiv.org/abs/2612.49098)*. [arXiv:2612.49098v1](https://arxiv.org/abs/2612.49098v1) [cs.DC], 2026.
 - **软件**　[Intel-AMX-Ozaki-FP64 1.0.0](https://github.com/Heavy-YYMonster/Intel-AMX-Ozaki-FP64)。引用信息见 [CITATION.cff](CITATION.cff)。
 
 <details>
-<summary>文稿、软件与原始算法的 BibTeX</summary>
+<summary>预印本、软件与原始算法的 BibTeX</summary>
 
 ```bibtex
-@unpublished{zhang2026amxozakifp64,
-  author = {Zhang, Huanyu},
-  title  = {Boosting {FP64} Linear Algebra on {Intel Xeon} with {AMX} via the {Ozaki-II} Scheme},
-  year   = {2026},
-  note   = {Manuscript}
+@misc{zhang2026amxozakifp64,
+  author        = {Zhang, Huanyu},
+  title         = {Boosting {FP64} Linear Algebra on {Intel Xeon} with {AMX} via the {Ozaki-II} Scheme},
+  year          = {2026},
+  month         = dec,
+  howpublished  = {arXiv:2612.49098 [cs.DC]},
+  eprint        = {2612.49098},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DC},
+  doi           = {10.48550/arXiv.2612.49098},
+  url           = {https://arxiv.org/abs/2612.49098}
 }
 
 @misc{zhang2026amxozakifp64software,
@@ -389,4 +395,4 @@ PYTHONPATH=python python3 python/ozaki_amx/tests/test_ozaki_python.py
 
 ## 许可证
 
-Copyright © 2026 Huanyu Zhang。本库采用 [Apache License 2.0](LICENSE)。早期论文稿中将软件许可写作 MIT，现予更正。
+Copyright © 2026 Huanyu Zhang。本库采用 [Apache License 2.0](LICENSE)。[预印本 v1](https://arxiv.org/abs/2612.49098v1) 将软件许可证误写为 MIT，特此更正。

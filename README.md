@@ -2,8 +2,8 @@
 
 > [简体中文](README_ZH.md) · [日本語](README_JA.md) · [Quickstart](#quickstart) · [Python](#python) · [Jupyter](#jupyter-notebook) · [Performance](#performance) · [Settings](#settings) · [Limits](#limits) · [Recompute results](#recompute-results) · [Attribution](#algorithm-attribution) · [Citation](#citation) · [License](#license)
 
-> **Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme**<br>
-> Huanyu Zhang · 2026 · Submitted to arXiv · [Citation](#citation)
+> **[Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme](https://arxiv.org/abs/2612.49098)**<br>
+> Huanyu Zhang · [arXiv:2612.49098v1](https://arxiv.org/abs/2612.49098v1) [cs.DC] · 30 December 2026 · [PDF](https://arxiv.org/pdf/2612.49098) · [Citation](#citation)
 
 **Double-precision (FP64) matrix multiplication and linear solvers that run on Intel AMX.**
 
@@ -351,20 +351,26 @@ The author gratefully acknowledges the support of the Google Antigravity Researc
 
 ## Citation
 
-If you use this implementation, please cite the manuscript and specify the software version you used. Cite the original article above when discussing the algorithm.
+If you use this implementation, please cite the preprint and specify the software version you used. Cite the original article above when discussing the algorithm.
 
-- **Manuscript** — Huanyu Zhang. *Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme*. 2026.
+- **Preprint** — Huanyu Zhang. *[Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme](https://arxiv.org/abs/2612.49098)*. [arXiv:2612.49098v1](https://arxiv.org/abs/2612.49098v1) [cs.DC], 2026.
 - **Software** — [Intel-AMX-Ozaki-FP64 1.0.0](https://github.com/Heavy-YYMonster/Intel-AMX-Ozaki-FP64). See [CITATION.cff](CITATION.cff) for citation metadata.
 
 <details>
-<summary>BibTeX for the manuscript, software and original algorithm</summary>
+<summary>BibTeX for the preprint, software and original algorithm</summary>
 
 ```bibtex
-@unpublished{zhang2026amxozakifp64,
-  author = {Zhang, Huanyu},
-  title  = {Boosting {FP64} Linear Algebra on {Intel Xeon} with {AMX} via the {Ozaki-II} Scheme},
-  year   = {2026},
-  note   = {Manuscript}
+@misc{zhang2026amxozakifp64,
+  author        = {Zhang, Huanyu},
+  title         = {Boosting {FP64} Linear Algebra on {Intel Xeon} with {AMX} via the {Ozaki-II} Scheme},
+  year          = {2026},
+  month         = dec,
+  howpublished  = {arXiv:2612.49098 [cs.DC]},
+  eprint        = {2612.49098},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DC},
+  doi           = {10.48550/arXiv.2612.49098},
+  url           = {https://arxiv.org/abs/2612.49098}
 }
 
 @misc{zhang2026amxozakifp64software,
@@ -391,4 +397,4 @@ If you use this implementation, please cite the manuscript and specify the softw
 
 ## License
 
-Copyright © 2026 Huanyu Zhang. This software is licensed under the [Apache License 2.0](LICENSE). The reference to MIT in the first manuscript was incorrect.
+Copyright © 2026 Huanyu Zhang. This software is licensed under the [Apache License 2.0](LICENSE). [Version 1 of the preprint](https://arxiv.org/abs/2612.49098v1) incorrectly lists MIT as the software license.
